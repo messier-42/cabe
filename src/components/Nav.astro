@@ -1,4 +1,7 @@
 ---
+import { Image } from 'astro:assets';
+import messier42Wordmark from '../assets/m42-wordmark-dark.png';
+
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const currentPath = Astro.url.pathname.replace(/\/$/, '');
 const links = [
@@ -18,13 +21,19 @@ const links = [
     <nav class="navlinks" id="navlinks" aria-label="Main navigation">
       {links.map(link => <a href={link.href} aria-current={link.active ? (currentPath.startsWith(`${base}/spec/`) ? 'true' : 'page') : undefined}>{link.label}</a>)}
     </nav>
-    <a class="source-link" href="https://github.com/messier-42/cabe" target="_blank" rel="noopener noreferrer">
-      GitHub
-      <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12" /></svg>
-    </a>
     <button class="menu" id="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="navlinks" type="button" hidden>
       <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
     </button>
+    <div class="nav-actions">
+      <a class="source-link" href="https://github.com/messier-42/cabe" target="_blank" rel="noopener noreferrer">
+        GitHub
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12" /></svg>
+      </a>
+      <span class="nav-divider" aria-hidden="true"></span>
+      <a class="messier42" href="https://messier42.com/">
+        <Image src={messier42Wordmark} alt="Messier42" width={256} loading="eager" />
+      </a>
+    </div>
   </div>
 </header>
 
@@ -55,6 +64,6 @@ const links = [
     document.addEventListener('click', event => {
       if (event.target instanceof Node && !nav.contains(event.target) && !button.contains(event.target)) closeMenu();
     });
-    window.matchMedia('(max-width: 620px)').addEventListener('change', closeMenu);
+    window.matchMedia('(max-width: 880px)').addEventListener('change', closeMenu);
   }
 </script>
